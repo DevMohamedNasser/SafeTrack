@@ -1,0 +1,29 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const helmet_1 = __importDefault(require("helmet"));
+const cors_1 = __importDefault(require("cors"));
+const Modules_1 = require("./Modules");
+const connection_1 = __importDefault(require("./DB/connection"));
+const config_service_1 = require("./Config/config.service");
+const chalk_1 = __importDefault(require("chalk"));
+const cors_2 = require("./Utils/cors/cors");
+const rateLimit_middleware_1 = __importDefault(require("./Middlewares/rateLimit.middleware"));
+const bootstrap = async () => {
+    const app = (0, express_1.default)();
+    app.use((0, helmet_1.default)(), (0, cors_1.default)(cors_2.corsOptions), rateLimit_middleware_1.default);
+    app.use(express_1.default.json());
+    await (0, connection_1.default)();
+    app.get("/", (req, res) => {
+        return res
+            .status(200)
+            .json({ message: `Welcome to ${process.env.APP_NAME} ya handasaa` });
+    });
+    app.use("/api/v1/auth", Modules_1.authRouter);
+    app.use("/api/v1/user", Modules_1.userRouter);
+    app.listen(config_service_1.env.PORT, () => console.log(chalk_1.default.bgGreen(`Server is running on http://127.0.0.1:${config_service_1.env.PORT}`)));
+};
+exports.default = bootstrap;
