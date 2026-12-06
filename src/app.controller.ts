@@ -1,4 +1,4 @@
-import express, { Express } from "express";
+import express, { Express, Request, Response } from "express";
 import helmet from "helmet";
 import cors from "cors";
 import { authRouter, userRouter } from "./Modules";
@@ -7,6 +7,10 @@ import { env } from "./Config/config.service";
 import chalk from "chalk";
 import { corsOptions } from "./Utils/cors/cors";
 import limiter from "./Middlewares/rateLimit.middleware";
+import {
+  globalErrorHandler,
+  NotFoundException,
+} from "./Utils/response/error.response";
 
 const bootstrap = async (): Promise<void> => {
   const app: Express = express();
@@ -23,6 +27,12 @@ const bootstrap = async (): Promise<void> => {
 
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/user", userRouter);
+
+  app.use("/:dummy", (req: Request, res: Response) => {
+    throw new NotFoundException("Not Found Handler!!!");
+  });
+
+  app.use(globalErrorHandler);
 
   app.listen(env.PORT, () =>
     console.log(

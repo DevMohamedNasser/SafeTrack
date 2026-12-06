@@ -4,9 +4,10 @@ export enum GenderEnum {
 }
 
 export enum RoleEnum {
-  Patient = "PATIENT",
-  CareGiver = "CAREGIVER",
-  HealthCare = "HEALTHCARE",
+  User = "USER",
+  // Patient = "PATIENT",
+  // CareGiver = "CAREGIVER",
+  // HealthCare = "HEALTHCARE",
   Admin = "ADMIN",
 }
 
