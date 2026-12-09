@@ -84,7 +84,7 @@ exports.userSchema = new mongoose_1.Schema({
     role: {
         type: String,
         enum: Object.values(user_enum_1.RoleEnum),
-        default: user_enum_1.RoleEnum.Patient,
+        default: user_enum_1.RoleEnum.User,
     },
     phone: String,
 }, {
@@ -112,7 +112,7 @@ exports.userSchema
 exports.userSchema.pre("save", async function () {
     if (this.phone)
         this.phone = (0, encryption_security_1.encrypt)(this.phone);
-    if (this.provider === user_enum_1.ProviderEnum.System)
+    if (this.provider === user_enum_1.ProviderEnum.System && this.isModified("password"))
         this.password = await (0, hash_security_1.generateHash)(this.password);
     this.wasNew = this.isNew;
 });

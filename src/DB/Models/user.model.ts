@@ -11,7 +11,7 @@ export interface IUser {
   _id: Types.ObjectId;
   firstName: string;
   lastName: string;
-  userName?: string;
+  username?: string;
 
   email: string;
   password: string;
@@ -78,7 +78,7 @@ export const userSchema = new Schema<IUser>(
     role: {
       type: String,
       enum: Object.values(RoleEnum),
-      default: RoleEnum.Patient,
+      default: RoleEnum.User,
     },
     phone: String,
   },
@@ -111,7 +111,7 @@ userSchema.pre(
   "save",
   async function (this: HUserDocument & { wasNew: boolean }) {
     if (this.phone) this.phone = encrypt(this.phone);
-    if (this.provider === ProviderEnum.System)
+    if (this.provider === ProviderEnum.System && this.isModified("password"))
       this.password = await generateHash(this.password);
 
     this.wasNew = this.isNew;

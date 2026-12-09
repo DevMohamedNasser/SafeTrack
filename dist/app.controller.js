@@ -12,6 +12,7 @@ const config_service_1 = require("./Config/config.service");
 const chalk_1 = __importDefault(require("chalk"));
 const cors_2 = require("./Utils/cors/cors");
 const rateLimit_middleware_1 = __importDefault(require("./Middlewares/rateLimit.middleware"));
+const error_response_1 = require("./Utils/response/error.response");
 const bootstrap = async () => {
     const app = (0, express_1.default)();
     app.use((0, helmet_1.default)(), (0, cors_1.default)(cors_2.corsOptions), rateLimit_middleware_1.default);
@@ -24,6 +25,10 @@ const bootstrap = async () => {
     });
     app.use("/api/v1/auth", Modules_1.authRouter);
     app.use("/api/v1/user", Modules_1.userRouter);
+    app.use("/:dummy", (req, res) => {
+        throw new error_response_1.NotFoundException("Not Found Handler!!!");
+    });
+    app.use(error_response_1.globalErrorHandler);
     app.listen(config_service_1.env.PORT, () => console.log(chalk_1.default.bgGreen(`Server is running on http://127.0.0.1:${config_service_1.env.PORT}`)));
 };
 exports.default = bootstrap;

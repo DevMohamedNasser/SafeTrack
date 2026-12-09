@@ -4,7 +4,7 @@ export interface IUser {
     _id: Types.ObjectId;
     firstName: string;
     lastName: string;
-    userName?: string;
+    username?: string;
     email: string;
     password: string;
     confirmEmailOTP?: string;
@@ -60,7 +60,7 @@ export declare const userSchema: Schema<IUser, Model<IUser, any, any, any, any, 
     }, "id"> & mongoose.HydratedDocumentOverrides<{
         id: string;
     }>>;
-    userName?: mongoose.SchemaDefinitionProperty<string | undefined, IUser, mongoose.Document<unknown, {}, IUser, {
+    username?: mongoose.SchemaDefinitionProperty<string | undefined, IUser, mongoose.Document<unknown, {}, IUser, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<IUser & Required<{
         _id: Types.ObjectId;

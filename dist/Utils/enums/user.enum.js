@@ -8,9 +8,10 @@ var GenderEnum;
 })(GenderEnum || (exports.GenderEnum = GenderEnum = {}));
 var RoleEnum;
 (function (RoleEnum) {
-    RoleEnum["Patient"] = "PATIENT";
-    RoleEnum["CareGiver"] = "CAREGIVER";
-    RoleEnum["HealthCare"] = "HEALTHCARE";
+    RoleEnum["User"] = "USER";
+    // Patient = "PATIENT",
+    // CareGiver = "CAREGIVER",
+    // HealthCare = "HEALTHCARE",
     RoleEnum["Admin"] = "ADMIN";
 })(RoleEnum || (exports.RoleEnum = RoleEnum = {}));
 var ProviderEnum;

@@ -21,4 +21,22 @@ exports.env = {
     //   Rate Limiter
     WINDOW_MS: Number(process.env.WINDOW_MS),
     RATE_LIMIT: Number(process.env.RATE_LIMIT),
+    // Send Email
+    EMAIL_USERNAME: process.env.EMAIL_USERNAME,
+    EMAIL_PASSWORD: process.env.EMAIL_PASSWORD,
+    // Tokens
+    ACCESS_TOKEN_USER_SIGNATURE: process.env
+        .ACCESS_TOKEN_USER_SIGNATURE,
+    REFRESH_TOKEN_USER_SIGNATURE: process.env
+        .REFRESH_TOKEN_USER_SIGNATURE,
+    ACCESS_TOKEN_USER_EXPIRES_IN: Number(process.env.ACCESS_TOKEN_USER_EXPIRES_IN),
+    REFRESH_TOKEN_USER_EXPIRES_IN: Number(process.env.REFRESH_TOKEN_USER_EXPIRES_IN),
+    ACCESS_TOKEN_ADMIN_SIGNATURE: process.env
+        .ACCESS_TOKEN_ADMIN_SIGNATURE,
+    REFRESH_TOKEN_ADMIN_SIGNATURE: process.env
+        .REFRESH_TOKEN_ADMIN_SIGNATURE,
+    ACCESS_TOKEN_ADMIN_EXPIRES_IN: Number(process.env.ACCESS_TOKEN_ADMIN_EXPIRES_IN),
+    REFRESH_TOKEN_ADMIN_EXPIRES_IN: Number(process.env.REFRESH_TOKEN_ADMIN_EXPIRES_IN),
+    // Google OAuth
+    CLIENT_ID: process.env.CLIENT_ID,
 };

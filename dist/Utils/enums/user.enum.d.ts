@@ -3,9 +3,7 @@ export declare enum GenderEnum {
     Female = "FEMALE"
 }
 export declare enum RoleEnum {
-    Patient = "PATIENT",
-    CareGiver = "CAREGIVER",
-    HealthCare = "HEALTHCARE",
+    User = "USER",
     Admin = "ADMIN"
 }
 export declare enum ProviderEnum {
