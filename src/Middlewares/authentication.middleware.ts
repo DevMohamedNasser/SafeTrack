@@ -32,7 +32,7 @@ export const decodedToken = async ({
     );
 
   const signature = getSignature({
-    signatureLevel: Bearer === RoleEnum.Admin ? RoleEnum.Admin : RoleEnum.User,
+    signatureLevel: Bearer.toUpperCase() === RoleEnum.Admin ? RoleEnum.Admin : RoleEnum.User,
   });
   if (!signature.accessToken || !signature.refreshToken)
     throw new InternalServerException(

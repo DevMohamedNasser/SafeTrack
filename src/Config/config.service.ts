@@ -51,4 +51,14 @@ export const env = {
 
   // Google OAuth
   CLIENT_ID: process.env.CLIENT_ID as string,
+
+  // EMQX Broker
+  MQTT_HOST: process.env.MQTT_HOST as string,
+  MQTT_PORT: process.env.MQTT_PORT,
+  EMQX_API_BASE_URL: process.env.EMQX_API_BASE_URL as string,
+  EMQX_APP_ID: process.env.EMQX_APP_ID as string,
+  EMQX_APP_SECRET: process.env.EMQX_APP_SECRET as string,
+
+  MQTT_USERNAME: process.env.MQTT_USERNAME as string,
+MQTT_PASSWORD: process.env.MQTT_PASSWORD as string,
 };

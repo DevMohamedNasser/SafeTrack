@@ -19,5 +19,12 @@ export declare const env: {
     ACCESS_TOKEN_ADMIN_EXPIRES_IN: number;
     REFRESH_TOKEN_ADMIN_EXPIRES_IN: number;
     CLIENT_ID: string;
+    MQTT_HOST: string;
+    MQTT_PORT: string | undefined;
+    EMQX_API_BASE_URL: string;
+    EMQX_APP_ID: string;
+    EMQX_APP_SECRET: string;
+    MQTT_USERNAME: string;
+    MQTT_PASSWORD: string;
 };
 //# sourceMappingURL=config.service.d.ts.map

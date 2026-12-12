@@ -39,4 +39,12 @@ exports.env = {
     REFRESH_TOKEN_ADMIN_EXPIRES_IN: Number(process.env.REFRESH_TOKEN_ADMIN_EXPIRES_IN),
     // Google OAuth
     CLIENT_ID: process.env.CLIENT_ID,
+    // EMQX Broker
+    MQTT_HOST: process.env.MQTT_HOST,
+    MQTT_PORT: process.env.MQTT_PORT,
+    EMQX_API_BASE_URL: process.env.EMQX_API_BASE_URL,
+    EMQX_APP_ID: process.env.EMQX_APP_ID,
+    EMQX_APP_SECRET: process.env.EMQX_APP_SECRET,
+    MQTT_USERNAME: process.env.MQTT_USERNAME,
+    MQTT_PASSWORD: process.env.MQTT_PASSWORD,
 };

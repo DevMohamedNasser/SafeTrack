@@ -15,7 +15,7 @@ const decodedToken = async ({ authorization, tokenType, }) => {
     if (!Bearer || !token)
         throw new error_response_1.BadRequestException("Invalid authentication format in headers!!!");
     const signature = (0, tokens_security_1.getSignature)({
-        signatureLevel: Bearer === user_enum_1.RoleEnum.Admin ? user_enum_1.RoleEnum.Admin : user_enum_1.RoleEnum.User,
+        signatureLevel: Bearer.toUpperCase() === user_enum_1.RoleEnum.Admin ? user_enum_1.RoleEnum.Admin : user_enum_1.RoleEnum.User,
     });
     if (!signature.accessToken || !signature.refreshToken)
         throw new error_response_1.InternalServerException("Invalid env variables check file. (Backend Error)");
