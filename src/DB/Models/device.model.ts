@@ -1,6 +1,5 @@
 import mongoose, { HydratedDocument, Model, Schema, Types } from "mongoose";
 import { DeviceStatusEnum } from "../../Utils/enums/device.enum";
-import { encrypt } from "../../Utils/Security/encryption.security";
 
 export interface IDevice {
   _id: Types.ObjectId;
@@ -10,7 +9,7 @@ export interface IDevice {
   //   MQTT connection info
   clientId: string;
   mqttUsername: string;
-  mqttPassword: string;
+  // mqttPassword: string;
 
   // device configuration
   status: DeviceStatusEnum;
@@ -44,11 +43,11 @@ export const deviceSchema = new Schema<IDevice>(
       unique: true,
       required: true,
     },
-    mqttPassword: {
-      type: String,
-      select: false,
-      required: true,
-    },
+    // mqttPassword: {
+    //   type: String,
+    //   select: false,
+    //   required: true,
+    // },
     status: {
       type: String,
       enum: Object.values(DeviceStatusEnum),
@@ -84,14 +83,14 @@ export const deviceSchema = new Schema<IDevice>(
 
 deviceSchema.index({ caregivers: 1 });
 
-deviceSchema.pre(
-  "save",
-  async function (this: HDeviceDocument & { wasNew: boolean }) {
-    if (this.isModified("mqttPassword"))
-      this.mqttPassword = encrypt(this.mqttPassword);
-    this.wasNew = this.isNew;
-  },
-);
+// deviceSchema.pre(
+//   "save",
+//   async function (this: HDeviceDocument & { wasNew: boolean }) {
+//     if (this.isModified("mqttPassword"))
+//       this.mqttPassword = encrypt(this.mqttPassword);
+//     this.wasNew = this.isNew;
+//   },
+// );
 
 export const deviceModel: Model<IDevice> =
   mongoose.models.Device || mongoose.model<IDevice>("Device", deviceSchema);

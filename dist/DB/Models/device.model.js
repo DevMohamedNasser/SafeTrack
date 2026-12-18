@@ -36,7 +36,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.deviceModel = exports.deviceSchema = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const device_enum_1 = require("../../Utils/enums/device.enum");
-const encryption_security_1 = require("../../Utils/Security/encryption.security");
 exports.deviceSchema = new mongoose_1.Schema({
     ownerId: {
         type: mongoose_1.Types.ObjectId,
@@ -54,11 +53,11 @@ exports.deviceSchema = new mongoose_1.Schema({
         unique: true,
         required: true,
     },
-    mqttPassword: {
-        type: String,
-        select: false,
-        required: true,
-    },
+    // mqttPassword: {
+    //   type: String,
+    //   select: false,
+    //   required: true,
+    // },
     status: {
         type: String,
         enum: Object.values(device_enum_1.DeviceStatusEnum),
@@ -90,9 +89,12 @@ exports.deviceSchema = new mongoose_1.Schema({
     },
 });
 exports.deviceSchema.index({ caregivers: 1 });
-exports.deviceSchema.pre("save", async function () {
-    if (this.isModified("mqttPassword"))
-        this.mqttPassword = (0, encryption_security_1.encrypt)(this.mqttPassword);
-    this.wasNew = this.isNew;
-});
+// deviceSchema.pre(
+//   "save",
+//   async function (this: HDeviceDocument & { wasNew: boolean }) {
+//     if (this.isModified("mqttPassword"))
+//       this.mqttPassword = encrypt(this.mqttPassword);
+//     this.wasNew = this.isNew;
+//   },
+// );
 exports.deviceModel = mongoose_1.default.models.Device || mongoose_1.default.model("Device", exports.deviceSchema);

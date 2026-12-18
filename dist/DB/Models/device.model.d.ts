@@ -5,7 +5,6 @@ export interface IDevice {
     ownerId: Types.ObjectId;
     clientId: string;
     mqttUsername: string;
-    mqttPassword: string;
     status: DeviceStatusEnum;
     lastSeen?: Date;
     firmwareVersion?: string;
@@ -55,15 +54,6 @@ export declare const deviceSchema: Schema<IDevice, Model<IDevice, any, any, any,
         id: string;
     }>>;
     mqttUsername?: mongoose.SchemaDefinitionProperty<string, IDevice, mongoose.Document<unknown, {}, IDevice, {
-        id: string;
-    }, mongoose.DefaultSchemaOptions> & Omit<IDevice & Required<{
-        _id: Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & mongoose.HydratedDocumentOverrides<{
-        id: string;
-    }>>;
-    mqttPassword?: mongoose.SchemaDefinitionProperty<string, IDevice, mongoose.Document<unknown, {}, IDevice, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<IDevice & Required<{
         _id: Types.ObjectId;

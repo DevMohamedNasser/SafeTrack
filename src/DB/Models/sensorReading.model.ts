@@ -8,6 +8,7 @@ import mongoose, {
 } from "mongoose";
 
 export interface ISensorReading {
+  _id: Types.ObjectId;
   deviceId: Types.ObjectId;
   ownerId: Types.ObjectId;
 
@@ -78,8 +79,3 @@ export const sensorReadingModel: Model<ISensorReading> =
   model<ISensorReading>("SensorReading", sensorReadingSchema);
 
 export type HSensorReadingDocument = HydratedDocument<ISensorReading>;
-
-export const userModel: Model<ISensorReading> =
-  mongoose.models.User ||
-  mongoose.model<ISensorReading>("User", sensorReadingSchema);
-export type HUserDocument = HydratedDocument<ISensorReading>;

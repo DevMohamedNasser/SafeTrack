@@ -1,0 +1,57 @@
+
+  // const client = mqtt.connect(`mqtts://${env.MQTT_HOST}:${env.MQTT_PORT}`, {
+  //   username: env.MQTT_USERNAME,
+  //   password: env.MQTT_PASSWORD,
+  // });
+
+  // client.on("connect", () => {
+  //   console.log(chalk.green("MQTT connected"));
+
+  //   client.subscribe("safetrack/sensors", (err, granted) => {
+  //     if (err) {
+  //       console.error("MQTT subscribe failed:", err.message);
+  //       return;
+  //     }
+
+  //     console.log("Subscribed:", granted);
+  //   });
+  // });
+
+  // client.on("message", async (_topic, message) => {
+  //   try {
+  //     const payload = JSON.parse(message.toString());
+  //     const device = await deviceModel.findOne({ clientId: payload.deviceId });
+
+  //     if (!device) {
+  //       console.warn("Reading from unregistered device:", payload.deviceId);
+  //       return;
+  //     }
+
+  //     await sensorReadingModel.create({
+  //       deviceId: device._id,
+  //       ownerId: device.ownerId,
+
+  //       ax: payload.ax,
+  //       ay: payload.ay,
+  //       az: payload.az,
+  //       accMag: payload.accMag,
+
+  //       gx: payload.gx,
+  //       gy: payload.gy,
+  //       gz: payload.gz,
+
+  //       temperature: payload.temperature,
+  //       heartRate: payload.heartRate,
+  //       spo2: payload.spo2,
+  //       ir: payload.ir,
+  //       pi: payload.pi,
+  //       fingerOn: payload.fingerOn,
+  //       mpuOk: payload.mpuOk,
+  //       maxOk: payload.maxOk,
+  //       rssi: payload.rssi,
+  //       uptime: payload.uptime,
+  //     });
+  //   } catch (error) {
+  //     console.error("Failed to store MQTT reading:", error);
+  //   }
+  // });

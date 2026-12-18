@@ -4,7 +4,6 @@ export declare const addDeviceSchema: {
         userId: z.ZodString;
         clientId: z.ZodString;
         mqttUsername: z.ZodString;
-        mqttPassword: z.ZodString;
     }, z.core.$strip>;
 };
 //# sourceMappingURL=device.validation.d.ts.map

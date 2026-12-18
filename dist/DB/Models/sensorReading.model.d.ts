@@ -1,5 +1,6 @@
 import { HydratedDocument, Model, Types } from "mongoose";
 export interface ISensorReading {
+    _id: Types.ObjectId;
     deviceId: Types.ObjectId;
     ownerId: Types.ObjectId;
     ax?: number;
@@ -24,6 +25,4 @@ export interface ISensorReading {
 }
 export declare const sensorReadingModel: Model<ISensorReading>;
 export type HSensorReadingDocument = HydratedDocument<ISensorReading>;
-export declare const userModel: Model<ISensorReading>;
-export type HUserDocument = HydratedDocument<ISensorReading>;
 //# sourceMappingURL=sensorReading.model.d.ts.map

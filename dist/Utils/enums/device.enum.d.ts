@@ -1,6 +1,6 @@
 export declare enum DeviceStatusEnum {
     Active = "ACTIVE",
-    Paused = "PAUSED",
+    Resume = "RESUME",
     Stopped = "STOPPED"
 }
 //# sourceMappingURL=device.enum.d.ts.map
